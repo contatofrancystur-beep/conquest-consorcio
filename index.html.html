@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conquest Consórcio — Imóveis e Veículos</title>
+<meta name="description" content="Conquest Consórcio — Especialistas em consórcio de imóveis e veículos. Sem juros, sem burocracia.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%230f2040'/%3E%3Ctext x='22' y='30' text-anchor='middle' font-size='22' font-family='Arial' font-weight='900' fill='%2342A5F5'%3EC%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{--navy:#0a1628;--navy2:#0f2040;--blue:#1565C0;--electric:#2196F3;--electric2:#42A5F5;--white:#fff;--cream:#f0f4f8;--text:#1a1a2e;--muted:#546E7A;--border:rgba(255,255,255,.08);--gold:#FFD700}
+body{font-family:'Inter',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden}
+
+/* REVEAL ANIMATIONS */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.rv.on{opacity:1;transform:none}
+.rl{opacity:0;transform:translateX(-28px);transition:opacity .65s ease,transform .65s ease}
+.rl.on{opacity:1;transform:none}
+.rr{opacity:0;transform:translateX(28px);transition:opacity .65s ease,transform .65s ease}
+.rr.on{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(10,22,40,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:66px;transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 4px 32px rgba(0,0,0,.35)}
+.nav-logo{font-family:'Montserrat',sans-serif;font-size:21px;font-weight:900;color:#fff;letter-spacing:-.4px;cursor:pointer}
+.nav-logo span{color:var(--electric2)}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-link{padding:8px 13px;border:none;background:transparent;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;color:rgba(255,255,255,.72);cursor:pointer;border-radius:8px;transition:all .15s}
+.nav-link:hover,.nav-link.active{color:#fff;background:rgba(255,255,255,.09)}
+.nav-btn{background:var(--electric);color:#fff;border:none;padding:10px 22px;border-radius:10px;font-size:14px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;transition:all .2s;margin-left:8px}
+.nav-btn:hover{background:var(--electric2);transform:translateY(-1px);box-shadow:0 6px 20px rgba(33,150,243,.4)}
+.nav-mob{display:none;background:transparent;border:none;cursor:pointer;color:#fff;font-size:24px}
+.mob-menu{display:none;position:fixed;top:66px;left:0;right:0;background:rgba(10,22,40,.98);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:14px 5% 22px;z-index:190;flex-direction:column;gap:4px}
+.mob-menu.open{display:flex}
+.mob-menu .nav-link{font-size:15px;padding:12px 16px}
+.mob-menu .nav-btn{margin:10px 0 0;padding:14px;text-align:center;border-radius:12px;font-size:15px}
+
+/* PAGES */
+.page{display:none;padding-top:66px}
+.page.active{display:block}
+
+/* HERO FULLSCREEN SLIDESHOW */
+.hero-slides{position:relative;height:92vh;min-height:560px;overflow:hidden;background:#08111f}
+.hslide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.hslide.on{opacity:1}
+.hslide img{width:100%;height:100%;object-fit:cover;display:block}
+.hslide-ov{position:absolute;inset:0;background:linear-gradient(to right,rgba(5,12,30,.97) 0%,rgba(5,12,30,.72) 50%,rgba(5,12,30,.18) 100%)}
+.hero-body{position:absolute;inset:0;display:flex;align-items:center;padding:0 8%;z-index:3}
+.hero-txt{max-width:580px}
+.hero-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(33,150,243,.16);border:1px solid rgba(33,150,243,.32);color:#64B5F6;font-size:10px;font-weight:700;padding:5px 15px;border-radius:100px;margin-bottom:20px;text-transform:uppercase;letter-spacing:.1em}
+.hero-pill-dot{width:5px;height:5px;border-radius:50%;background:#64B5F6;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+.hero-qlabel{font-size:11px;font-weight:700;color:rgba(255,255,255,.42);text-transform:uppercase;letter-spacing:.14em;margin-bottom:10px}
+.hero-qtitle{font-family:'Montserrat',sans-serif;font-size:clamp(38px,5vw,66px);font-weight:900;color:#fff;line-height:1.02;letter-spacing:-2px;margin-bottom:14px}
+.hero-qtitle em{color:#42A5F5;font-style:normal}
+.hero-qsub{font-size:16px;color:rgba(255,255,255,.58);line-height:1.75;margin-bottom:30px;max-width:480px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.btn-primary{background:var(--electric);color:#fff;border:none;padding:15px 28px;border-radius:12px;font-size:15px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;transition:all .22s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--electric2);transform:translateY(-2px);box-shadow:0 10px 28px rgba(33,150,243,.42)}
+.btn-outline{background:rgba(255,255,255,.1);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.22);padding:15px 26px;border-radius:12px;font-size:15px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:all .22s}
+.btn-outline:hover{border-color:var(--electric2);color:var(--electric2)}
+.hero-trust{display:flex;gap:20px;flex-wrap:wrap}
+.trust-item{font-size:12px;color:rgba(255,255,255,.46);font-weight:500;display:flex;align-items:center;gap:5px}
+.trust-item::before{content:'✓';color:var(--electric2);font-weight:900;font-size:11px}
+.slide-ctrl{position:absolute;bottom:32px;right:8%;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.sc-cat{background:rgba(5,12,30,.82);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:11px 16px}
+.sc-cat-lbl{font-size:13px;font-weight:700;color:#fff;white-space:nowrap}
+.sc-row{display:flex;align-items:center;gap:10px}
+.sc-arrows{display:flex;gap:6px}
+.sc-arrow{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:'Inter',sans-serif}
+.sc-arrow:hover{background:rgba(255,255,255,.22)}
+.sc-dots{display:flex;gap:7px;align-items:center}
+.sc-dot{width:30px;height:3px;border-radius:100px;background:rgba(255,255,255,.22);cursor:pointer;position:relative;overflow:hidden}
+.sc-dot-fill{position:absolute;inset:0;background:var(--electric);border-radius:100px;transform:scaleX(0);transform-origin:left}
+.sc-dot.on .sc-dot-fill{transform:scaleX(1);transition:transform 4.5s linear}
+.stats-bar{background:rgba(5,12,30,.97);border-top:1px solid rgba(255,255,255,.08);padding:22px 8%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.st{text-align:center}
+.st-n{font-family:'Montserrat',sans-serif;font-size:26px;font-weight:900;color:var(--electric2);letter-spacing:-.4px}
+.st-l{font-size:11px;color:rgba(255,255,255,.4);margin-top:3px;font-weight:500}
+.stats-wpp{background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.22);border-radius:10px;padding:10px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:all .2s}
+.stats-wpp:hover{background:rgba(37,211,102,.18)}
+.swpp-ic{width:32px;height:32px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.swpp-t{font-size:12px;font-weight:700;color:#fff}
+.swpp-s{font-size:10px;color:rgba(255,255,255,.42)}
+
+/* SECTIONS */
+section{padding:88px 8%}
+.sec-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--electric);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.sec-tag::before{content:'';width:22px;height:2px;background:var(--electric);border-radius:2px}
+.sec-title{font-family:'Montserrat',sans-serif;font-size:clamp(26px,3vw,40px);font-weight:900;color:var(--text);line-height:1.15;margin-bottom:14px;letter-spacing:-.4px}
+.sec-title span{color:var(--electric)}
+.sec-sub{font-size:16px;color:var(--muted);max-width:560px;line-height:1.75}
+
+/* SERVICES */
+.services{background:var(--cream)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;margin-top:50px}
+.svc-card{background:#fff;border-radius:20px;overflow:hidden;border:1px solid #e0e7ef;transition:all .28s;cursor:pointer;position:relative}
+.svc-card:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(21,101,192,.13);border-color:var(--electric)}
+.svc-img{height:205px;overflow:hidden;position:relative}
+.svc-img img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.svc-card:hover .svc-img img{transform:scale(1.07)}
+.svc-badge{position:absolute;top:13px;right:13px;background:var(--electric);color:#fff;font-size:11px;font-weight:700;padding:5px 11px;border-radius:100px}
+.svc-body{padding:22px}
+.svc-icon{width:44px;height:44px;border-radius:12px;background:#E3F2FD;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:13px}
+.svc-name{font-family:'Montserrat',sans-serif;font-size:18px;font-weight:800;color:var(--text);margin-bottom:8px}
+.svc-desc{font-size:13px;color:var(--muted);line-height:1.65}
+.svc-footer{padding:13px 22px 17px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f0f4f8}
+.svc-from{font-size:12px;color:var(--muted)}
+.svc-price{font-family:'Montserrat',sans-serif;font-size:17px;font-weight:800;color:var(--electric)}
+
+/* SIMULATOR */
+.sec-sim{background:var(--navy2);padding:88px 8%}
+.sec-sim .sec-tag{color:var(--electric2)}
+.sec-sim .sec-tag::before{background:var(--electric2)}
+.sec-sim .sec-title{color:#fff}
+.sec-sim .sec-sub{color:rgba(255,255,255,.58)}
+.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:50px;align-items:start}
+.sim-form{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);border-radius:22px;padding:34px;backdrop-filter:blur(12px)}
+.sim-lbl{font-size:12px;font-weight:700;color:rgba(255,255,255,.65);margin-bottom:10px;display:block;text-transform:uppercase;letter-spacing:.07em}
+.sim-field{margin-bottom:26px}
+.sim-types{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
+.sim-type{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.13);border-radius:12px;padding:14px;text-align:center;cursor:pointer;transition:all .2s;color:rgba(255,255,255,.58);font-size:14px;font-weight:700;font-family:'Inter',sans-serif}
+.sim-type:hover{border-color:var(--electric);color:#fff}
+.sim-type.on{background:var(--electric);border-color:var(--electric);color:#fff;box-shadow:0 6px 20px rgba(33,150,243,.38)}
+.sim-type span{display:block;font-size:22px;margin-bottom:4px}
+.sim-big{font-family:'Montserrat',sans-serif;font-size:28px;font-weight:900;color:#fff;margin-bottom:10px}
+.sim-range{width:100%;-webkit-appearance:none;height:5px;border-radius:100px;background:rgba(255,255,255,.16);outline:none;cursor:pointer}
+.sim-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--electric);cursor:pointer;box-shadow:0 4px 12px rgba(33,150,243,.55);border:3px solid #fff;transition:transform .18s}
+.sim-range::-webkit-slider-thumb:hover{transform:scale(1.2)}
+.sim-hint{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.32);margin-top:6px}
+.sim-go{width:100%;background:linear-gradient(135deg,var(--electric),var(--blue));color:#fff;border:none;padding:16px;border-radius:14px;font-size:16px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;transition:all .24s;margin-top:6px;letter-spacing:.02em}
+.sim-go:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(33,150,243,.45)}
+.sim-result{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);border-radius:22px;padding:34px;display:flex;flex-direction:column;gap:18px}
+.sim-r-title{font-family:'Montserrat',sans-serif;font-size:19px;font-weight:900;color:#fff}
+.sim-r-sub{font-size:12px;color:rgba(255,255,255,.44)}
+.sim-r-card{background:rgba(33,150,243,.11);border:1px solid rgba(33,150,243,.22);border-radius:16px;padding:18px 22px}
+.sim-r-lbl{font-size:11px;font-weight:700;color:rgba(255,255,255,.48);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.sim-r-val{font-family:'Montserrat',sans-serif;font-size:26px;font-weight:900;color:var(--electric2)}
+.sim-r-val span{font-size:14px;font-weight:600;color:rgba(255,255,255,.44);margin-left:4px}
+.sim-cmp{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.cmp-card{border-radius:12px;padding:14px 16px;text-align:center}
+.cmp-bad{background:rgba(244,67,54,.1);border:1px solid rgba(244,67,54,.2)}
+.cmp-good{background:rgba(76,175,80,.1);border:1px solid rgba(76,175,80,.2)}
+.cmp-lbl{font-size:10px;font-weight:700;color:rgba(255,255,255,.46);margin-bottom:6px;text-transform:uppercase}
+.cmp-val{font-family:'Montserrat',sans-serif;font-size:17px;font-weight:900}
+.cmp-bad .cmp-val{color:#EF5350}
+.cmp-good .cmp-val{color:#66BB6A}
+.sim-eco{background:linear-gradient(135deg,rgba(76,175,80,.16),rgba(76,175,80,.06));border:1px solid rgba(76,175,80,.26);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px}
+.sim-eco-lbl{font-size:11px;color:rgba(255,255,255,.46);font-weight:700;text-transform:uppercase}
+.sim-eco-val{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:900;color:#66BB6A;margin-top:2px}
+.sim-wpp{background:#25D366;color:#fff;border:none;padding:15px;border-radius:14px;font-size:15px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;transition:all .24s;display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.sim-wpp:hover{background:#22c55e;transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.42)}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.why-img{position:relative}
+.why-img img{width:100%;border-radius:20px;display:block;box-shadow:0 20px 56px rgba(0,0,0,.14)}
+.why-badge{position:absolute;bottom:-18px;right:-18px;background:var(--electric);color:#fff;border-radius:16px;padding:16px 22px;text-align:center;box-shadow:0 10px 30px rgba(21,101,192,.38)}
+.why-badge-n{font-family:'Montserrat',sans-serif;font-size:30px;font-weight:900}
+.why-badge-l{font-size:11px;opacity:.85;margin-top:2px;font-weight:600}
+.why-feats{display:flex;flex-direction:column;gap:16px;margin-top:30px}
+.why-feat{display:flex;gap:15px;align-items:flex-start;padding:16px;border-radius:14px;border:1px solid transparent;transition:all .2s}
+.why-feat:hover{background:var(--cream);border-color:#e0e7ef}
+.why-feat-ic{width:44px;height:44px;border-radius:12px;background:#E3F2FD;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.why-feat-t{font-weight:700;font-size:15px;color:var(--text);margin-bottom:3px}
+.why-feat-d{font-size:13px;color:var(--muted);line-height:1.62}
+
+/* HOW */
+.how{background:var(--cream)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:50px;position:relative}
+.steps::before{content:'';position:absolute;top:36px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,var(--electric),var(--electric2));opacity:.25;z-index:0}
+.step{background:#fff;border-radius:18px;padding:26px 20px;text-align:center;position:relative;z-index:1;border:1px solid #e0e7ef;transition:all .28s}
+.step:hover{transform:translateY(-5px);box-shadow:0 14px 38px rgba(21,101,192,.1);border-color:var(--electric)}
+.step-n{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--electric),var(--blue));color:#fff;font-family:'Montserrat',sans-serif;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 15px;box-shadow:0 6px 18px rgba(33,150,243,.42)}
+.step-t{font-family:'Montserrat',sans-serif;font-size:15px;font-weight:800;color:var(--text);margin-bottom:9px}
+.step-d{font-size:13px;color:var(--muted);line-height:1.65}
+
+/* CTA BAND */
+.cta-band{background:linear-gradient(135deg,var(--blue) 0%,var(--navy2) 100%);padding:76px 8%;display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta-band::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&q=80') center/cover;opacity:.06}
+.cta-left{position:relative;z-index:1}
+.cta-right{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.cta-title{font-family:'Montserrat',sans-serif;font-size:clamp(22px,2.8vw,36px);font-weight:900;color:#fff;margin-bottom:8px;letter-spacing:-.3px}
+.cta-sub{font-size:15px;color:rgba(255,255,255,.62)}
+.cta-note{font-size:12px;color:rgba(255,255,255,.36);text-align:right}
+
+/* SOBRE */
+.sobre-hero{background:var(--navy2);padding:88px 8% 68px}
+.sobre-hero h1{font-family:'Montserrat',sans-serif;font-size:clamp(28px,3.8vw,48px);font-weight:900;color:#fff;margin-bottom:16px;letter-spacing:-.5px}
+.sobre-hero p{font-size:16px;color:rgba(255,255,255,.62);max-width:600px;line-height:1.82}
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:88px 8%;align-items:center}
+.sobre-img{border-radius:20px;overflow:hidden;box-shadow:0 20px 56px rgba(0,0,0,.12)}
+.sobre-img img{width:100%;display:block}
+.sobre-vals{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:28px}
+.val-card{background:var(--cream);border-radius:13px;padding:17px;border-left:4px solid var(--electric);transition:all .2s}
+.val-card:hover{transform:translateX(4px);box-shadow:0 4px 14px rgba(33,150,243,.1)}
+.val-t{font-weight:700;font-size:14px;color:var(--text);margin-bottom:4px}
+.val-d{font-size:12px;color:var(--muted);line-height:1.55}
+.nums-strip{background:var(--navy);padding:44px 8%;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.num{text-align:center}
+.num-v{font-family:'Montserrat',sans-serif;font-size:40px;font-weight:900;color:var(--electric2);letter-spacing:-.5px}
+.num-l{font-size:13px;color:rgba(255,255,255,.43);margin-top:5px;font-weight:500}
+
+/* DEPOIMENTOS */
+.depo-hero{background:var(--navy2);padding:88px 8% 68px;text-align:center}
+.depo-hero h1{font-family:'Montserrat',sans-serif;font-size:clamp(28px,3.8vw,46px);font-weight:900;color:#fff;margin-bottom:14px;letter-spacing:-.5px}
+.depo-hero p{font-size:16px;color:rgba(255,255,255,.62);max-width:540px;margin:0 auto;line-height:1.8}
+.filter-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:34px 0 0}
+.fpill{padding:10px 22px;border-radius:100px;border:1.5px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.58);font-size:13px;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;font-weight:600}
+.fpill:hover,.fpill.on{background:var(--electric);border-color:var(--electric);color:#fff;box-shadow:0 4px 14px rgba(33,150,243,.32)}
+.depo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px;padding:68px 8%}
+.depo-card{background:#fff;border-radius:20px;padding:26px;border:1px solid #e0e7ef;transition:all .28s}
+.depo-card:hover{box-shadow:0 12px 38px rgba(21,101,192,.12);transform:translateY(-4px);border-color:var(--electric)}
+.dc-head{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+.dc-av{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--electric),var(--blue));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#fff;flex-shrink:0}
+.dc-name{font-weight:800;font-size:15px;color:var(--text)}
+.dc-tipo{font-size:12px;color:var(--muted);margin-top:2px}
+.dc-badge{margin-left:auto;background:#E3F2FD;color:var(--blue);font-size:11px;font-weight:700;padding:5px 11px;border-radius:100px}
+.dc-stars{color:var(--gold);font-size:14px;margin-bottom:11px}
+.dc-text{font-size:14px;color:var(--muted);line-height:1.75;font-style:italic;margin-bottom:16px}
+.dc-credit{background:var(--cream);border-radius:10px;padding:11px 15px;display:flex;justify-content:space-between;font-size:13px}
+.dc-cl{color:var(--muted)}
+.dc-cv{font-weight:800;color:var(--electric)}
+.depo-cta{background:var(--cream);padding:68px 8%;text-align:center}
+.depo-cta h2{font-family:'Montserrat',sans-serif;font-size:clamp(22px,3vw,34px);font-weight:900;color:var(--text);margin-bottom:13px;letter-spacing:-.3px}
+.depo-cta p{font-size:16px;color:var(--muted);margin-bottom:30px}
+
+/* CARTAS */
+.cartas-hero{background:var(--navy2);padding:68px 8% 48px}
+.cartas-hero h1{font-family:'Montserrat',sans-serif;font-size:clamp(24px,3.5vw,42px);font-weight:900;color:#fff;margin-bottom:11px;letter-spacing:-.5px}
+.cartas-hero p{font-size:15px;color:rgba(255,255,255,.58);max-width:570px;line-height:1.75}
+.cartas-ctrl{padding:22px 8%;background:var(--cream);display:flex;gap:11px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #dde3ea;position:sticky;top:66px;z-index:10;background:var(--cream)}
+.cfbtn{padding:9px 20px;border-radius:100px;border:1.5px solid #dde3ea;background:#fff;font-size:13px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:all .2s;color:var(--muted)}
+.cfbtn:hover{border-color:var(--electric);color:var(--electric)}
+.cfbtn.on{background:var(--electric);border-color:var(--electric);color:#fff;box-shadow:0 4px 13px rgba(33,150,243,.3)}
+.csearch{flex:1;min-width:200px;padding:10px 16px;border:1.5px solid #dde3ea;border-radius:10px;font-size:13px;font-family:'Inter',sans-serif;outline:none;background:#fff;transition:border-color .2s}
+.csearch:focus{border-color:var(--electric)}
+.cartas-wrap{padding:0 8% 68px;overflow-x:auto}
+.cartas-tbl{width:100%;border-collapse:separate;border-spacing:0;margin-top:26px;font-size:13px}
+.cartas-tbl th{background:var(--navy);color:#fff;padding:13px 15px;text-align:left;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
+.cartas-tbl th:first-child{border-radius:13px 0 0 0}
+.cartas-tbl th:last-child{border-radius:0 13px 0 0}
+.cartas-tbl td{padding:13px 15px;border-bottom:1px solid #e8edf2;vertical-align:middle;white-space:nowrap;background:#fff;transition:background .15s}
+.cartas-tbl tr:hover td{background:#f5f9ff}
+.cartas-tbl tbody{box-shadow:0 4px 18px rgba(0,0,0,.06);border-radius:13px;overflow:hidden}
+.bc{display:inline-block;padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700}
+.bc-im{background:#E3F2FD;color:#1565C0}
+.bc-ve{background:#E8F5E9;color:#2E7D32}
+.sb{display:inline-block;padding:4px 13px;border-radius:100px;font-size:11px;font-weight:700}
+.sb-d{background:#E8F5E9;color:#2E7D32}
+.sb-r{background:#FFEBEE;color:#C62828}
+.sb-v{background:#F3E5F5;color:#6A1B9A}
+.res-btn{background:var(--electric);color:#fff;border:none;padding:8px 17px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
+.res-btn:hover{background:var(--navy);transform:translateY(-1px)}
+.res-btn:disabled{background:#ccc;cursor:not-allowed;transform:none}
+
+/* ADMIN */
+.adm-login{min-height:calc(100vh - 66px);display:flex;align-items:center;justify-content:center;background:var(--navy2);padding:40px}
+.adm-box{background:#fff;border-radius:24px;padding:46px;max-width:410px;width:100%;box-shadow:0 30px 60px rgba(0,0,0,.22)}
+.adm-box h2{font-family:'Montserrat',sans-serif;font-size:24px;font-weight:900;color:var(--text);margin-bottom:7px}
+.adm-box p{font-size:14px;color:var(--muted);margin-bottom:30px}
+.adm-inp{width:100%;padding:13px 16px;border:1.5px solid #e0e7ef;border-radius:12px;font-size:14px;font-family:'Inter',sans-serif;outline:none;margin-bottom:13px;transition:border-color .2s}
+.adm-inp:focus{border-color:var(--electric)}
+.adm-sbtn{width:100%;background:linear-gradient(135deg,var(--electric),var(--blue));color:#fff;border:none;padding:15px;border-radius:12px;font-size:16px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;transition:all .24s}
+.adm-sbtn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(33,150,243,.42)}
+.adm-panel{display:none;padding:34px 5%;min-height:calc(100vh - 66px);background:var(--cream)}
+.adm-panel.show{display:block}
+.adm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;flex-wrap:wrap;gap:13px}
+.adm-title{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:900;color:var(--text)}
+.adm-out{background:transparent;border:1.5px solid #dde3ea;color:var(--muted);padding:10px 20px;border-radius:10px;font-size:13px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
+.adm-out:hover{border-color:#ef5350;color:#ef5350}
+.adm-tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.adm-tab{padding:10px 20px;border-radius:10px;border:1.5px solid #dde3ea;background:#fff;font-size:13px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;color:var(--muted);transition:all .2s}
+.adm-tab.on{background:var(--electric);border-color:var(--electric);color:#fff;box-shadow:0 4px 13px rgba(33,150,243,.3)}
+.adm-sec{display:none}
+.adm-sec.on{display:block}
+.adm-card{background:#fff;border-radius:18px;border:1px solid #e0e7ef;padding:26px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.adm-card-t{font-family:'Montserrat',sans-serif;font-size:15px;font-weight:800;color:var(--text);margin-bottom:18px;display:flex;justify-content:space-between;align-items:center}
+.adm-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.adm-tbl th{background:#f0f4f8;padding:11px 13px;text-align:left;font-weight:700;color:var(--text);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.adm-tbl td{padding:10px 13px;border-bottom:1px solid #f0f4f8;vertical-align:middle}
+.adm-tbl td input,.adm-tbl td select{width:100%;padding:7px 9px;border:1px solid #dde3ea;border-radius:8px;font-size:13px;font-family:'Inter',sans-serif;background:#fff}
+.adm-tbl td input:focus,.adm-tbl td select:focus{outline:none;border-color:var(--electric)}
+.adm-add{background:var(--electric);color:#fff;border:none;padding:8px 17px;border-radius:9px;font-size:13px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;transition:all .2s}
+.adm-add:hover{background:var(--blue)}
+.adm-del{background:#FFEBEE;color:#C62828;border:none;padding:6px 11px;border-radius:7px;font-size:12px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600}
+.adm-save-bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #e0e7ef;padding:15px 26px;display:flex;gap:10px;justify-content:flex-end;margin:16px -26px -26px;border-radius:0 0 18px 18px}
+.adm-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px;margin-bottom:26px}
+.as{background:#fff;border-radius:13px;padding:18px;border:1px solid #e0e7ef;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.as-n{font-family:'Montserrat',sans-serif;font-size:28px;font-weight:900;color:var(--electric)}
+.as-l{font-size:12px;color:var(--muted);margin-top:3px;font-weight:500}
+.save-btn{background:linear-gradient(135deg,#2E7D32,#1B5E20);color:#fff;border:none;padding:11px 26px;border-radius:10px;font-size:14px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;transition:all .2s}
+.save-btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(46,125,50,.3)}
+
+/* FOOTER */
+footer{background:var(--navy);padding:68px 8% 26px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:44px}
+.f-brand{font-family:'Montserrat',sans-serif;font-size:21px;font-weight:900;color:#fff;margin-bottom:14px;letter-spacing:-.3px}
+.f-brand span{color:var(--electric2)}
+.f-desc{font-size:13px;color:rgba(255,255,255,.38);line-height:1.75;max-width:250px}
+.f-title{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,.44);margin-bottom:16px;text-transform:uppercase;letter-spacing:.1em}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+.f-links a{font-size:13px;color:rgba(255,255,255,.38);text-decoration:none;cursor:pointer;transition:color .15s;font-weight:500}
+.f-links a:hover{color:var(--electric2)}
+.f-bottom{border-top:1px solid var(--border);padding-top:22px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,.22);flex-wrap:wrap;gap:9px}
+.f-blinks{display:flex;gap:16px}
+.f-blinks a{color:rgba(255,255,255,.28);text-decoration:none;transition:color .15s}
+.f-blinks a:hover{color:rgba(255,255,255,.6)}
+
+/* WPP FLOAT */
+.wpp-float{position:fixed;bottom:26px;right:26px;z-index:300;background:#25D366;border-radius:50%;width:58px;height:58px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 22px rgba(37,211,102,.48);transition:all .24s;animation:wpulse 3s infinite}
+@keyframes wpulse{0%,100%{box-shadow:0 6px 22px rgba(37,211,102,.48)}50%{box-shadow:0 6px 30px rgba(37,211,102,.72),0 0 0 7px rgba(37,211,102,.1)}}
+.wpp-float:hover{transform:scale(1.12)}
+.wpp-tip{position:fixed;bottom:32px;right:96px;background:var(--navy);color:#fff;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:9px 15px;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s}
+.wpp-float:hover~.wpp-tip{opacity:1}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.footer-grid{grid-template-columns:1fr 1fr}.sim-grid{grid-template-columns:1fr}}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:80px 5% 58px;gap:0}
+  .hero-right{display:none}
+  .why-grid,.sobre-grid{grid-template-columns:1fr}
+  .why-img{display:none}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps::before{display:none}
+  .nums-strip{grid-template-columns:1fr 1fr}
+  .cta-band{flex-direction:column;text-align:center}
+  .cta-right{align-items:center}
+}
+@media(max-width:600px){
+  .nav-links,.nav-btn{display:none}
+  .nav-mob{display:flex;align-items:center;justify-content:center}
+  section{padding:58px 5%}
+  .svc-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .sobre-vals{grid-template-columns:1fr}
+  .nums-strip{grid-template-columns:1fr 1fr;padding:38px 5%}
+  .sim-types{grid-template-columns:1fr 1fr}
+  .stats-bar{padding:22px 5%}
+  .cartas-ctrl{position:static}
+  .depo-grid{padding:48px 5%}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-logo" onclick="goPage('home')">Conquest <span>Consórcio</span></div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="goPage('home',this)">Início</button>
+    <button class="nav-link" onclick="goPage('servicos',this)">Serviços</button>
+    <button class="nav-link" onclick="goPage('sobre',this)">Sobre</button>
+    <button class="nav-link" onclick="goPage('depoimentos',this)">Depoimentos</button>
+    <button class="nav-link" onclick="goPage('cartas',this)">Cartas</button>
+    <button class="nav-btn" onclick="goPage('simulador',this)">⚡ Simular Agora</button>
+    <button class="nav-link" onclick="goPage('admin',this)" style="font-size:11px;opacity:.38" title="Admin">⚙</button>
+  </div>
+  <button class="nav-mob" onclick="toggleMob()">☰</button>
+</nav>
+
+<div class="mob-menu" id="mob">
+  <button class="nav-link" onclick="goPage('home');closeMob()">Início</button>
+  <button class="nav-link" onclick="goPage('servicos');closeMob()">Serviços</button>
+  <button class="nav-link" onclick="goPage('sobre');closeMob()">Sobre</button>
+  <button class="nav-link" onclick="goPage('depoimentos');closeMob()">Depoimentos</button>
+  <button class="nav-link" onclick="goPage('cartas');closeMob()">Cartas Contempladas</button>
+  <button class="nav-btn" onclick="goPage('simulador');closeMob()">⚡ Simular Agora</button>
+</div>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero-slides">
+    <div class="hslide on" id="hs0"><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1600&q=90" alt="Imóvel"/><div class="hslide-ov"></div></div>
+    <div class="hslide" id="hs1"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1600&q=90" alt="Carro"/><div class="hslide-ov"></div></div>
+    <div class="hslide" id="hs2"><img src="https://images.unsplash.com/photo-1609220136736-443140cfeaa8?w=1600&q=90" alt="Família"/><div class="hslide-ov"></div></div>
+    <div class="hslide" id="hs3"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=90" alt="Empresa"/><div class="hslide-ov"></div></div>
+    <div class="hero-body">
+      <div class="hero-txt">
+        <div class="hero-pill"><div class="hero-pill-dot"></div>Sem juros · 100% seguro · Banco Central</div>
+        <div class="hero-qlabel">A pergunta que muda tudo</div>
+        <div class="hero-qtitle">Qual o tamanho<br>do seu <em>sonho</em><br>hoje?</div>
+        <p class="hero-qsub">Consórcio de imóvel, veículo ou crédito empresarial — sem juros, sem entrada obrigatória, com as melhores condições do mercado.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="goPage('simulador')">⚡ Simular meu consórcio</button>
+          <button class="btn-outline" onclick="goPage('depoimentos')">Ver contemplados →</button>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item">Zero juros</div>
+          <div class="trust-item">+500 contemplados</div>
+          <div class="trust-item">Carta de crédito à vista</div>
+          <div class="trust-item">Regulamentado Bacen</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-ctrl">
+      <div class="sc-cat"><div class="sc-cat-lbl" id="sc-lbl">🏠 Imóvel dos seus sonhos</div></div>
+      <div class="sc-row">
+        <div class="sc-arrows">
+          <button class="sc-arrow" onclick="hsPrev()">←</button>
+          <button class="sc-arrow" onclick="hsNext()">→</button>
+        </div>
+        <div class="sc-dots" id="sc-dots">
+          <div class="sc-dot on"><div class="sc-dot-fill"></div></div>
+          <div class="sc-dot"><div class="sc-dot-fill"></div></div>
+          <div class="sc-dot"><div class="sc-dot-fill"></div></div>
+          <div class="sc-dot"><div class="sc-dot-fill"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="st"><div class="st-n">0%</div><div class="st-l">de juros</div></div>
+    <div class="st"><div class="st-n">220</div><div class="st-l">meses — imóvel</div></div>
+    <div class="st"><div class="st-n">120</div><div class="st-l">meses — veículo</div></div>
+    <div class="st"><div class="st-n">100%</div><div class="st-l">regulamentado</div></div>
+    <div class="st"><div class="st-n">+500</div><div class="st-l">contemplados</div></div>
+    <div class="stats-wpp" onclick="window.open('https://wa.me/5554981279781?text=Olá! Vim pelo site da Conquest e quero simular meu consórcio.','_blank')">
+      <div class="swpp-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></div>
+      <div><div class="swpp-t">Consultor agora</div><div class="swpp-s">Resposta em minutos</div></div>
+    </div>
+  </div>
+
+  <section class="services" id="servicos">
+    <div class="sec-tag rv">Nossos Produtos</div>
+    <div class="sec-title rv">Escolha seu <span>consórcio ideal</span></div>
+    <div class="sec-sub rv">Do imóvel dos sonhos ao veículo perfeito — sem juros, sem entrada.</div>
+    <div class="svc-grid">
+      <div class="svc-card rv" onclick="goPage('simulador')"><div class="svc-img"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80" alt="Imóvel"/><div class="svc-badge">Mais popular</div></div><div class="svc-body"><div class="svc-icon">🏠</div><div class="svc-name">Consórcio Imóvel</div><div class="svc-desc">Casa própria, imóvel comercial, terreno ou reforma. Créditos de R$100k a R$800k em até 220 meses.</div></div><div class="svc-footer"><div class="svc-from">A partir de</div><div class="svc-price">R$ 455/mês</div></div></div>
+      <div class="svc-card rv d1" onclick="goPage('simulador')"><div class="svc-img"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600&q=80" alt="Veículo"/></div><div class="svc-body"><div class="svc-icon">🚗</div><div class="svc-name">Consórcio Veículo</div><div class="svc-desc">Carro novo, seminovo, moto ou caminhão. Créditos de R$50k a R$500k em até 120 meses.</div></div><div class="svc-footer"><div class="svc-from">A partir de</div><div class="svc-price">R$ 488/mês</div></div></div>
+      <div class="svc-card rv d2" onclick="goPage('simulador')"><div class="svc-img"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80" alt="Empresarial"/><div class="svc-badge">Empresarial</div></div><div class="svc-body"><div class="svc-icon">🏢</div><div class="svc-name">Consórcio Empresarial</div><div class="svc-desc">Expanda sua frota, adquira equipamentos ou compre imóvel comercial. Soluções para empresas de todos os tamanhos.</div></div><div class="svc-footer"><div class="svc-from">Sob consulta</div><div class="svc-price">Fale conosco</div></div></div>
+    </div>
+  </section>
+
+  <!-- SIMULADOR INTEGRADO -->
+  <section class="sec-sim">
+    <div class="sec-tag rv">Simulador Gratuito</div>
+    <div class="sec-title rv">Descubra quanto você <span style="color:var(--electric2)">economiza</span></div>
+    <div class="sec-sub rv">Compare consórcio vs. financiamento e veja a diferença real no seu bolso.</div>
+    <div class="sim-grid">
+      <div class="sim-form rl">
+        <div class="sim-field">
+          <label class="sim-lbl">Tipo de consórcio</label>
+          <div class="sim-types">
+            <button class="sim-type on" id="st-im" onclick="setT('imovel')"><span>🏠</span>Imóvel</button>
+            <button class="sim-type" id="st-ve" onclick="setT('veiculo')"><span>🚗</span>Veículo</button>
+          </div>
+        </div>
+        <div class="sim-field">
+          <label class="sim-lbl">Valor do crédito</label>
+          <div class="sim-big" id="sv">R$ 300.000</div>
+          <input class="sim-range" type="range" id="sr" min="100000" max="800000" step="10000" value="300000" oninput="upd()">
+          <div class="sim-hint"><span id="smin">R$ 100k</span><span id="smax">R$ 800k</span></div>
+        </div>
+        <div class="sim-field">
+          <label class="sim-lbl">Prazo desejado</label>
+          <div class="sim-big" id="sp">180 meses</div>
+          <input class="sim-range" type="range" id="spr" min="60" max="220" step="12" value="180" oninput="upd()">
+          <div class="sim-hint"><span>60 meses</span><span id="spmax">220 meses</span></div>
+        </div>
+        <button class="sim-go" onclick="swpp()">💬 Receber simulação no WhatsApp</button>
+      </div>
+      <div class="sim-result rr">
+        <div><div class="sim-r-title">Sua simulação</div><div class="sim-r-sub">Estimativa — sujeita à análise do grupo</div></div>
+        <div class="sim-r-card"><div class="sim-r-lbl">Parcela mensal estimada</div><div class="sim-r-val" id="spar">R$ 1.758 <span>/ mês</span></div></div>
+        <div class="sim-cmp">
+          <div class="cmp-card cmp-bad"><div class="cmp-lbl">💸 Financiamento</div><div class="cmp-val" id="sfin">R$ 3.420</div><div style="font-size:10px;color:rgba(255,255,255,.38);margin-top:3px">~12% a.a. de juros</div></div>
+          <div class="cmp-card cmp-good"><div class="cmp-lbl">✅ Consórcio</div><div class="cmp-val" id="scon">R$ 1.758</div><div style="font-size:10px;color:rgba(255,255,255,.38);margin-top:3px">taxa adm. ~0,15%/mês</div></div>
+        </div>
+        <div class="sim-eco"><div style="font-size:28px">💰</div><div><div class="sim-eco-lbl">Você economiza</div><div class="sim-eco-val" id="seco">R$ 295.000</div></div></div>
+        <button class="sim-wpp" onclick="swpp()"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Receber proposta completa no WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="why-grid">
+      <div class="why-img rl"><img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=700&q=85" alt="Equipe"/><div class="why-badge"><div class="why-badge-n">+500</div><div class="why-badge-l">Clientes contemplados</div></div></div>
+      <div class="rr">
+        <div class="sec-tag">Por que a Conquest?</div>
+        <div class="sec-title">A escolha certa para <span>seu patrimônio</span></div>
+        <div class="sec-sub">Especialistas com atendimento personalizado e as melhores condições.</div>
+        <div class="why-feats">
+          <div class="why-feat"><div class="why-feat-ic">💰</div><div><div class="why-feat-t">Zero juros</div><div class="why-feat-d">Apenas taxa administrativa — sem IOF, sem juros, sem surpresas no contrato.</div></div></div>
+          <div class="why-feat"><div class="why-feat-ic">🛡️</div><div><div class="why-feat-t">100% seguro e regulamentado</div><div class="why-feat-d">Maiores administradoras do Brasil, autorizadas pelo Banco Central.</div></div></div>
+          <div class="why-feat"><div class="why-feat-ic">⚡</div><div><div class="why-feat-t">Carta de crédito corrigida</div><div class="why-feat-d">Seu poder de compra é mantido com atualização contínua da carta.</div></div></div>
+          <div class="why-feat"><div class="why-feat-ic">🤝</div><div><div class="why-feat-t">Atendimento especializado</div><div class="why-feat-d">Consultores do contrato à contemplação, com total transparência.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div style="text-align:center"><div class="sec-tag rv" style="justify-content:center">Como funciona</div><div class="sec-title rv" style="max-width:480px;margin:0 auto 13px">4 passos para <span>realizar seu sonho</span></div><div class="sec-sub rv" style="margin:0 auto">Simples, transparente e sem burocracia.</div></div>
+    <div class="steps" style="margin-top:50px">
+      <div class="step rv"><div class="step-n">1</div><div class="step-t">Escolha o crédito</div><div class="step-d">Defina o valor do bem e o prazo ideal para o seu orçamento.</div></div>
+      <div class="step rv d1"><div class="step-n">2</div><div class="step-t">Entre no grupo</div><div class="step-d">Você integra um grupo de consorciados que contribuem mensalmente.</div></div>
+      <div class="step rv d2"><div class="step-n">3</div><div class="step-t">Seja contemplado</div><div class="step-d">Por sorteio ou lance — ao ser contemplado você recebe a carta integral.</div></div>
+      <div class="step rv d3"><div class="step-n">4</div><div class="step-t">Realize o sonho</div><div class="step-d">Use a carta com poder de compra à vista e negocie as melhores condições.</div></div>
+    </div>
+  </section>
+
+  <section style="background:var(--navy2);padding:88px 8%">
+    <div class="sec-tag rv" style="color:var(--electric2)">Depoimentos</div>
+    <div class="sec-title rv" style="color:#fff">Clientes que <span style="color:var(--electric2)">realizaram</span></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:46px">
+      <div class="rv" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:24px"><div style="color:var(--gold);font-size:14px;margin-bottom:11px">★★★★★</div><div style="font-size:14px;color:rgba(255,255,255,.72);line-height:1.75;margin-bottom:16px;font-style:italic">"Fui contemplado no 1º mês pagando lance embutido. O consultor acertou na análise do grupo. Recomendo demais!"</div><div style="display:flex;align-items:center;gap:11px"><div style="width:40px;height:40px;border-radius:50%;background:var(--electric);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#fff">MR</div><div><div style="font-weight:700;font-size:14px;color:#fff">Marcos R.</div><div style="font-size:12px;color:rgba(255,255,255,.42)">Imóvel · R$ 350.000</div></div><div style="margin-left:auto;background:var(--electric);color:#fff;border-radius:8px;padding:4px 10px;font-size:11px;font-weight:700">Contemplado</div></div></div>
+      <div class="rv d1" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:24px"><div style="color:var(--gold);font-size:14px;margin-bottom:11px">★★★★★</div><div style="font-size:14px;color:rgba(255,255,255,.72);line-height:1.75;margin-bottom:16px;font-style:italic">"Contemplada em 9 meses via sorteio! Custo-benefício supera qualquer financiamento. Processo 100% transparente!"</div><div style="display:flex;align-items:center;gap:11px"><div style="width:40px;height:40px;border-radius:50%;background:var(--electric);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#fff">AF</div><div><div style="font-weight:700;font-size:14px;color:#fff">Ana F.</div><div style="font-size:12px;color:rgba(255,255,255,.42)">Veículo · R$ 80.000</div></div><div style="margin-left:auto;background:var(--electric);color:#fff;border-radius:8px;padding:4px 10px;font-size:11px;font-weight:700">Contemplada</div></div></div>
+      <div class="rv d2" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:24px"><div style="color:var(--gold);font-size:14px;margin-bottom:11px">★★★★★</div><div style="font-size:14px;color:rgba(255,255,255,.72);line-height:1.75;margin-bottom:16px;font-style:italic">"Consórcio como estratégia de diversificação patrimonial. Alavanquei meu patrimônio com disciplina e resultado."</div><div style="display:flex;align-items:center;gap:11px"><div style="width:40px;height:40px;border-radius:50%;background:var(--electric);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#fff">CS</div><div><div style="font-weight:700;font-size:14px;color:#fff">Carlos S.</div><div style="font-size:12px;color:rgba(255,255,255,.42)">Empresarial · R$ 500.000</div></div><div style="margin-left:auto;background:var(--electric);color:#fff;border-radius:8px;padding:4px 10px;font-size:11px;font-weight:700">Contemplado</div></div></div>
+    </div>
+    <div style="text-align:center;margin-top:34px"><button class="btn-primary rv" onclick="goPage('depoimentos')">Ver todos os contemplados →</button></div>
+  </section>
+
+  <div class="cta-band">
+    <div class="cta-left rl"><div class="cta-title">Pronto para começar sua jornada?</div><div class="cta-sub">Simule agora e descubra quanto você economiza sem pagar juros</div></div>
+    <div class="cta-right rr"><button class="btn-primary" style="font-size:16px;padding:16px 32px" onclick="goPage('simulador')">⚡ Simular Agora — É Grátis</button><div class="cta-note">Sem cadastro · Resultado na hora</div></div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<div class="page" id="page-sobre">
+  <div class="sobre-hero"><div class="sec-tag rv" style="color:var(--electric2)">Quem somos</div><h1 class="rv">A Conquest Consórcio</h1><p class="rv">Especialistas em consórcio de imóveis e veículos com atendimento personalizado e as melhores condições do mercado. Nosso compromisso é simplificar o caminho para suas conquistas.</p></div>
+  <div class="nums-strip">
+    <div class="num rv"><div class="num-v">+500</div><div class="num-l">Clientes contemplados</div></div>
+    <div class="num rv d1"><div class="num-v">R$100M+</div><div class="num-l">Em créditos liberados</div></div>
+    <div class="num rv d2"><div class="num-v">0%</div><div class="num-l">de juros cobrados</div></div>
+    <div class="num rv d3"><div class="num-v">100%</div><div class="num-l">Regulamentado Bacen</div></div>
+  </div>
+  <div class="sobre-grid">
+    <div class="rl"><div class="sec-tag">Nossa missão</div><div class="sec-title">Crescimento <span>patrimonial</span> sem juros</div><p style="font-size:15px;color:var(--muted);line-height:1.82;margin-bottom:22px">A Conquest nasceu para democratizar o acesso à compra de bens de alto valor sem os encargos abusivos do financiamento tradicional. Do primeiro passo à contemplação, estamos ao lado de cada cliente.</p><div class="sobre-vals"><div class="val-card"><div class="val-t">Transparência</div><div class="val-d">Sem letras miúdas. Tudo claro do início ao fim.</div></div><div class="val-card"><div class="val-t">Comprometimento</div><div class="val-d">Não descansamos até você ser contemplado.</div></div><div class="val-card"><div class="val-t">Especialização</div><div class="val-d">Consultores treinados e dedicados ao seu perfil.</div></div><div class="val-card"><div class="val-t">Resultado</div><div class="val-d">+500 clientes contemplados. O resultado fala.</div></div></div></div>
+    <div class="sobre-img rr"><img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=700&q=85" alt="Equipe"/></div>
+  </div>
+  <div class="cta-band"><div class="cta-left rl"><div class="cta-title">Quer fazer parte desta história?</div><div class="cta-sub">Simule seu consórcio e dê o primeiro passo</div></div><div class="cta-right rr"><button class="btn-primary" style="font-size:16px;padding:16px 32px" onclick="goPage('simulador')">Simular Agora</button></div></div>
+</div>
+
+<!-- DEPOIMENTOS -->
+<div class="page" id="page-depoimentos">
+  <div class="depo-hero"><div class="sec-tag rv" style="color:var(--electric2);justify-content:center">Clientes reais</div><h1 class="rv">Depoimentos</h1><p class="rv">Histórias reais de quem realizou os sonhos com a Conquest Consórcio.</p><div class="filter-row rv"><button class="fpill on" onclick="fContemp('todos',this)">Todos</button><button class="fpill" onclick="fContemp('imovel',this)">Imóvel</button><button class="fpill" onclick="fContemp('veiculo',this)">Veículo</button><button class="fpill" onclick="fContemp('empresa',this)">Empresarial</button></div></div>
+  <div class="depo-grid" id="depo-grid"></div>
+  <div class="depo-cta"><h2>Você pode ser o próximo!</h2><p>Simule agora e veja como é fácil realizar seu sonho sem pagar juros.</p><button class="btn-primary" style="font-size:16px;padding:16px 32px" onclick="goPage('simulador')">Simular Agora — É Grátis</button></div>
+</div>
+
+<!-- SIMULADOR PAGE -->
+<div class="page" id="page-simulador">
+  <div style="padding:88px 8%;background:var(--navy2);min-height:calc(100vh - 66px)">
+    <div class="sec-tag rv" style="color:var(--electric2)">Simulador</div>
+    <div class="sec-title rv" style="color:#fff;margin-bottom:8px">Simule seu consórcio</div>
+    <div class="sec-sub rv" style="color:rgba(255,255,255,.58);margin-bottom:50px">Compare consórcio vs. financiamento e veja a economia real.</div>
+    <div class="sim-grid">
+      <div class="sim-form rl">
+        <div class="sim-field"><label class="sim-lbl">Tipo de consórcio</label><div class="sim-types"><button class="sim-type on" id="st-im2" onclick="setT2('imovel')"><span>🏠</span>Imóvel</button><button class="sim-type" id="st-ve2" onclick="setT2('veiculo')"><span>🚗</span>Veículo</button></div></div>
+        <div class="sim-field"><label class="sim-lbl">Valor do crédito</label><div class="sim-big" id="sv2">R$ 300.000</div><input class="sim-range" type="range" id="sr2" min="100000" max="800000" step="10000" value="300000" oninput="upd2()"><div class="sim-hint"><span id="smin2">R$ 100k</span><span id="smax2">R$ 800k</span></div></div>
+        <div class="sim-field"><label class="sim-lbl">Prazo desejado</label><div class="sim-big" id="sp2">180 meses</div><input class="sim-range" type="range" id="spr2" min="60" max="220" step="12" value="180" oninput="upd2()"><div class="sim-hint"><span>60 meses</span><span id="spmax2">220 meses</span></div></div>
+        <button class="sim-go" onclick="swpp2()">💬 Receber simulação no WhatsApp</button>
+      </div>
+      <div class="sim-result rr">
+        <div><div class="sim-r-title">Sua simulação</div><div class="sim-r-sub">Estimativa — sujeita à análise do grupo</div></div>
+        <div class="sim-r-card"><div class="sim-r-lbl">Parcela mensal estimada</div><div class="sim-r-val" id="spar2">R$ 1.758 <span>/ mês</span></div></div>
+        <div class="sim-cmp"><div class="cmp-card cmp-bad"><div class="cmp-lbl">💸 Financiamento</div><div class="cmp-val" id="sfin2">R$ 3.420</div><div style="font-size:10px;color:rgba(255,255,255,.38);margin-top:3px">~12% a.a. de juros</div></div><div class="cmp-card cmp-good"><div class="cmp-lbl">✅ Consórcio</div><div class="cmp-val" id="scon2">R$ 1.758</div><div style="font-size:10px;color:rgba(255,255,255,.38);margin-top:3px">taxa adm. ~0,15%/mês</div></div></div>
+        <div class="sim-eco"><div style="font-size:28px">💰</div><div><div class="sim-eco-lbl">Você economiza</div><div class="sim-eco-val" id="seco2">R$ 295.000</div></div></div>
+        <button class="sim-wpp" onclick="swpp2()"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Receber proposta completa no WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARTAS -->
+<div class="page" id="page-cartas">
+  <div class="cartas-hero"><div class="sec-tag rv" style="color:var(--electric2)">Oportunidade única</div><h1 class="rv">Cartas Contempladas</h1><p class="rv">Adquira uma carta já contemplada e use o crédito imediatamente — sem esperar sorteio. Poder de compra à vista na hora.</p></div>
+  <div class="cartas-ctrl">
+    <button class="cfbtn on" onclick="fCartas('todos',this)">Todos</button>
+    <button class="cfbtn" onclick="fCartas('Imóvel',this)">🏠 Imóvel</button>
+    <button class="cfbtn" onclick="fCartas('Veículo',this)">🚗 Veículo</button>
+    <button class="cfbtn" onclick="fCartas('disp',this)">✅ Disponíveis</button>
+    <input class="csearch" id="csearch" type="text" placeholder="🔍 Buscar por valor, administradora..." oninput="sCartas()"/>
+    <span style="font-size:13px;color:var(--muted);font-weight:600;margin-left:auto" id="ccount">— cartas</span>
+  </div>
+  <div class="cartas-wrap"><table class="cartas-tbl"><thead><tr><th>Categoria</th><th>Valor do Crédito</th><th>Entrada</th><th>Parcelas</th><th>Tax. Transf.</th><th>Disponibilidade</th><th>Administradora</th><th>Ação</th></tr></thead><tbody id="ctbody"></tbody></table></div>
+</div>
+
+<!-- ADMIN -->
+<div class="page" id="page-admin">
+  <div class="adm-login" id="adm-login">
+    <div class="adm-box"><h2>⚙️ Painel Admin</h2><p>Acesso restrito. Digite a senha para continuar.</p><input class="adm-inp" id="adm-pass" type="password" placeholder="Senha" onkeydown="if(event.key==='Enter')aLogin()"/><button class="adm-sbtn" onclick="aLogin()">Entrar</button><div style="font-size:12px;color:#E53935;margin-top:11px;text-align:center;display:none" id="adm-err">Senha incorreta.</div></div>
+  </div>
+  <div class="adm-panel" id="adm-panel">
+    <div class="adm-head"><div class="adm-title">⚙️ Painel Administrativo — Conquest Consórcio</div><button class="adm-out" onclick="aLogout()">Sair</button></div>
+    <div class="adm-stats" id="adm-stats"></div>
+    <div class="adm-tabs"><button class="adm-tab on" onclick="aTab('cartas',this)">Cartas Contempladas</button><button class="adm-tab" onclick="aTab('depos',this)">Depoimentos</button><button class="adm-tab" onclick="aTab('cfg',this)">Configurações</button></div>
+    <div class="adm-sec on" id="adm-cartas">
+      <div class="adm-card"><div class="adm-card-t"><span>Gerenciar Cartas</span><button class="adm-add" onclick="aAddCarta()">+ Nova carta</button></div><div style="overflow-x:auto"><table class="adm-tbl"><thead><tr><th>Cat.</th><th>Crédito</th><th>Entrada</th><th>Parcelas</th><th>Taxa</th><th>Status</th><th>Admin.</th><th></th></tr></thead><tbody id="adm-ctbody"></tbody></table></div><div class="adm-save-bar"><button class="save-btn" onclick="aSalvarC()">💾 Salvar alterações</button></div></div>
+    </div>
+    <div class="adm-sec" id="adm-depos">
+      <div class="adm-card"><div class="adm-card-t"><span>Gerenciar Depoimentos</span><button class="adm-add" onclick="aAddDepo()">+ Novo</button></div><div style="overflow-x:auto"><table class="adm-tbl"><thead><tr><th>Nome</th><th>Tipo</th><th>Crédito</th><th>Inic.</th><th>Depoimento</th><th></th></tr></thead><tbody id="adm-dtbody"></tbody></table></div><div class="adm-save-bar"><button class="save-btn" onclick="aSalvarD()">💾 Salvar</button></div></div>
+    </div>
+    <div class="adm-sec" id="adm-cfg">
+      <div class="adm-card"><div class="adm-card-t">Configurações gerais</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div><label style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:7px">WhatsApp</label><input class="adm-inp" id="cfg-wpp" type="text" placeholder="5554981279781"/></div><div><label style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:7px">Email</label><input class="adm-inp" id="cfg-email" type="text" placeholder="seu@email.com"/></div><div><label style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:7px">Nova senha</label><input class="adm-inp" id="cfg-s1" type="password" placeholder="Nova senha"/></div><div><label style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:7px">Confirmar</label><input class="adm-inp" id="cfg-s2" type="password" placeholder="Confirme"/></div></div><div style="margin-top:16px;text-align:right"><button class="save-btn" onclick="aSalvarCfg()">💾 Salvar configurações</button></div></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div><div class="f-brand">Conquest <span>Consórcio</span></div><div class="f-desc">Especialistas em consórcio de imóveis e veículos. Sem juros, sem burocracia, com transparência e segurança total. Regulamentado pelo Banco Central do Brasil.</div></div>
+    <div><div class="f-title">Produtos</div><ul class="f-links"><li><a onclick="goPage('simulador')">Consórcio Imóvel</a></li><li><a onclick="goPage('simulador')">Consórcio Veículo</a></li><li><a onclick="goPage('simulador')">Empresarial</a></li><li><a onclick="goPage('simulador')">Simular Agora</a></li></ul></div>
+    <div><div class="f-title">Empresa</div><ul class="f-links"><li><a onclick="goPage('sobre')">Sobre nós</a></li><li><a onclick="goPage('depoimentos')">Contemplados</a></li><li><a onclick="goPage('cartas')">Cartas</a></li></ul></div>
+    <div><div class="f-title">Contato</div><ul class="f-links"><li><a href="https://wa.me/5554981279781" target="_blank">WhatsApp</a></li><li><a>conquestconsorcio.com.br</a></li><li><a>Seg–Sex: 8h–18h</a></li></ul></div>
+  </div>
+  <div class="f-bottom"><span>© 2025 Conquest Consórcio · Todos os direitos reservados · Regulamentado pelo Bacen</span><div class="f-blinks"><a href="#">Privacidade</a><a href="#">Termos</a></div></div>
+</footer>
+
+<div class="wpp-float" onclick="window.open('https://wa.me/5554981279781?text=Olá! Vim pelo site da Conquest Consórcio e gostaria de mais informações.','_blank')"><svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></div>
+<div class="wpp-tip">Fale conosco agora!</div>
+
+<script>
+// DADOS
+// SLIDESHOW HERO
+var hsCats=['🏠 Imóvel dos seus sonhos','🚗 Carro dos seus sonhos','👨‍👩‍👧 Realize com sua família','🏢 Crescimento empresarial'];
+var hsCur=0,hsTimer=null;
+function hsGo(i){
+  clearTimeout(hsTimer);
+  document.querySelectorAll('.hslide').forEach(function(s,idx){s.classList.toggle('on',idx===i);});
+  document.querySelectorAll('.sc-dot').forEach(function(d,idx){
+    d.classList.toggle('on',idx===i);
+    var f=d.querySelector('.sc-dot-fill');
+    f.style.transition='none';f.style.transform='scaleX(0)';
+    if(idx===i)setTimeout(function(){f.style.transition='transform 4.5s linear';f.style.transform='scaleX(1)';},30);
+  });
+  var lbl=document.getElementById('sc-lbl');if(lbl)lbl.textContent=hsCats[i];
+  hsCur=i;
+  hsTimer=setTimeout(function(){hsGo((hsCur+1)%4);},4700);
+}
+function hsNext(){hsGo((hsCur+1)%4);}
+function hsPrev(){hsGo((hsCur+3)%4);}
+// SIMULATOR — meia parcela, parcela oculta, prazo 220 exato
+var tipo='imovel';
+function fmt(v){return'R$ '+Math.round(v).toLocaleString('pt-BR')}
+function calc(val,pz,tp){
+  var ta=tp==='imovel'?0.00075:0.0009;
+  var con=val*(ta+1/pz);var ji=0.01;
+  var fin=val*(ji*Math.pow(1+ji,pz))/(Math.pow(1+ji,pz)-1);
+  return{con:con,fin:fin,eco:(fin-con)*pz};
+}
+function upd(){
+  var v=parseInt(document.getElementById('sr').value)||300000;
+  var p=parseInt(document.getElementById('spr').value)||180;
+  document.getElementById('sv').textContent=fmt(v);
+  document.getElementById('sp').textContent=p+' meses';
+  var r=calc(v,p,tipo);
+  document.getElementById('spar').innerHTML='<span style="font-size:14px;color:rgba(255,255,255,.5)">Consulte nosso especialista</span>';
+  document.getElementById('sfin').textContent=fmt(r.fin);
+  document.getElementById('scon').textContent='Sob consulta';
+  document.getElementById('seco').textContent=fmt(r.eco);
+}
+function upd2(){
+  var v=parseInt(document.getElementById('sr2').value)||300000;
+  var p=parseInt(document.getElementById('spr2').value)||180;
+  document.getElementById('sv2').textContent=fmt(v);
+  document.getElementById('sp2').textContent=p+' meses';
+  var r=calc(v,p,tipo);
+  document.getElementById('spar2').innerHTML='<span style="font-size:14px;color:rgba(255,255,255,.5)">Consulte nosso especialista</span>';
+  document.getElementById('sfin2').textContent=fmt(r.fin);
+  document.getElementById('scon2').textContent='Sob consulta';
+  document.getElementById('seco2').textContent=fmt(r.eco);
+}
+function setT(t){
+  tipo=t;
+  document.getElementById('st-im').classList.toggle('on',t==='imovel');
+  document.getElementById('st-ve').classList.toggle('on',t==='veiculo');
+  var mp=t==='imovel'?220:120,mv=t==='imovel'?800000:500000,mn=t==='imovel'?100000:50000;
+  var sr=document.getElementById('sr'),spr=document.getElementById('spr');
+  sr.max=mv;sr.min=mn;spr.max=mp;spr.step=1;
+  document.getElementById('spmax').textContent=mp+' meses';
+  document.getElementById('smax').textContent='R$ '+(mv/1000)+'k';
+  document.getElementById('smin').textContent='R$ '+(mn/1000)+'k';
+  upd();
+}
+function setT2(t){
+  tipo=t;
+  document.getElementById('st-im2').classList.toggle('on',t==='imovel');
+  document.getElementById('st-ve2').classList.toggle('on',t==='veiculo');
+  var mp=t==='imovel'?220:120,mv=t==='imovel'?800000:500000,mn=t==='imovel'?100000:50000;
+  var sr=document.getElementById('sr2'),spr=document.getElementById('spr2');
+  sr.max=mv;sr.min=mn;spr.max=mp;spr.step=1;
+  document.getElementById('spmax2').textContent=mp+' meses';
+  document.getElementById('smax2').textContent='R$ '+(mv/1000)+'k';
+  document.getElementById('smin2').textContent='R$ '+(mn/1000)+'k';
+  upd2();
+}
+var CK='cq_cartas',DK='cq_depos';
+var C=[],D=[];
+var CD=[
+{id:1,cat:'Imóvel',credito:'R$ 1.083.400,00',entrada:'R$ 464.950,00',parcelas:'196x7515,00',taxa:'R$ 16.260,00',admin:'HS Consórcios',status:'Disponível'},
+{id:2,cat:'Imóvel',credito:'R$ 778.000,00',entrada:'R$ 332.850,00',parcelas:'195x5345,00',taxa:'R$ 11.506,00',admin:'HS Consórcios',status:'Disponível'},
+{id:3,cat:'Imóvel',credito:'R$ 774.850,00',entrada:'R$ 332.850,00',parcelas:'194x5397,00',taxa:'R$ 11.614,00',admin:'HS Consórcios',status:'Disponível'},
+{id:4,cat:'Imóvel',credito:'R$ 752.800,00',entrada:'R$ 317.800,00',parcelas:'196x4835,00',taxa:'R$ 8.130,00',admin:'HS Consórcios',status:'Disponível'},
+{id:5,cat:'Imóvel',credito:'R$ 738.400,00',entrada:'R$ 313.350,00',parcelas:'196x5248,00',taxa:'R$ 11.614,00',admin:'HS Consórcios',status:'Disponível'},
+{id:6,cat:'Imóvel',credito:'R$ 605.450,00',entrada:'R$ 243.950,00',parcelas:'194x4164,00',taxa:'R$ 9.290,00',admin:'HS Consórcios',status:'Reservada'},
+{id:7,cat:'Imóvel',credito:'R$ 594.150,00',entrada:'R$ 101.400,00',parcelas:'36x18858,00',taxa:'R$ 8.482,00',admin:'HS Consórcios',status:'Reservada'},
+{id:8,cat:'Imóvel',credito:'R$ 503.500,00',entrada:'R$ 219.850,00',parcelas:'206x3050,00',taxa:'R$ 5.290,00',admin:'HS Consórcios',status:'Disponível'},
+{id:9,cat:'Imóvel',credito:'R$ 484.350,00',entrada:'R$ 213.850,00',parcelas:'112x3978,00',taxa:'R$ 6.915,00',admin:'HS Consórcios',status:'Reservada'},
+{id:10,cat:'Imóvel',credito:'R$ 483.600,00',entrada:'R$ 164.250,00',parcelas:'119x5172,00',taxa:'R$ 9.466,00 + taxa análise',admin:'CNP',status:'Disponível'},
+{id:11,cat:'Imóvel',credito:'R$ 461.350,00',entrada:'R$ 216.850,00',parcelas:'96x4119,00',taxa:'R$ 6.588,00',admin:'HS Consórcios',status:'Reservada'},
+{id:12,cat:'Imóvel',credito:'R$ 422.350,00',entrada:'R$ 173.750,00',parcelas:'142x3726,00',taxa:'R$ 5.869,00',admin:'HS Consórcios',status:'Reservada'},
+{id:13,cat:'Imóvel',credito:'R$ 410.800,00',entrada:'R$ 175.850,00',parcelas:'171x3127,00',taxa:'R$ 6.130,00',admin:'HS Consórcios',status:'Disponível'},
+{id:14,cat:'Veículo',credito:'R$ 180.000,00',entrada:'R$ 72.000,00',parcelas:'60x2520,00',taxa:'R$ 4.200,00',admin:'Porto Seguro',status:'Disponível'},
+{id:15,cat:'Veículo',credito:'R$ 120.000,00',entrada:'R$ 44.000,00',parcelas:'48x2100,00',taxa:'R$ 2.800,00',admin:'Embracon',status:'Disponível'},
+{id:16,cat:'Veículo',credito:'R$ 85.000,00',entrada:'R$ 31.500,00',parcelas:'60x1190,00',taxa:'R$ 1.960,00',admin:'HS Consórcios',status:'Reservada'}
+];
+var DD=[
+{ini:'MR',nome:'Marcos R.',tipo:'imovel',label:'Imóvel',credito:'R$ 350.000',stars:5,text:'"Fui contemplado no 1º mês pagando lance embutido. O consultor acertou na análise do grupo. Recomendo demais!"'},
+{ini:'AF',nome:'Ana F.',tipo:'veiculo',label:'Veículo',credito:'R$ 80.000',stars:5,text:'"Contemplada em 9 meses via sorteio! Custo-benefício supera qualquer financiamento. 100% transparente!"'},
+{ini:'CS',nome:'Carlos S.',tipo:'empresa',label:'Empresarial',credito:'R$ 500.000',stars:5,text:'"Consórcio como estratégia patrimonial. Alavanquei meu patrimônio com disciplina e resultado."'},
+{ini:'JL',nome:'João L.',tipo:'imovel',label:'Imóvel',credito:'R$ 420.000',stars:5,text:'"Contemplado via sorteio e comprei imóvel comercial à vista com grande poder de negociação."'},
+{ini:'PM',nome:'Patricia M.',tipo:'veiculo',label:'Veículo',credito:'R$ 120.000',stars:5,text:'"Em 3 meses já estava com meu carro novo! O consultor me orientou na oferta de lance."'},
+{ini:'RB',nome:'Roberto B.',tipo:'empresa',label:'Empresarial',credito:'R$ 800.000',stars:5,text:'"Expandi minha frota via consórcio. Economia brutal comparado ao financiamento bancário."'},
+{ini:'LS',nome:'Luciana S.',tipo:'imovel',label:'Imóvel',credito:'R$ 280.000',stars:5,text:'"Realizei o sonho da casa própria sem comprometer meu orçamento com juros."'},
+{ini:'TW',nome:'Thais W.',tipo:'imovel',label:'Imóvel',credito:'R$ 399.000',stars:5,text:'"Estratégia inteligente! O consórcio superou todas as minhas expectativas."'}
+];
+
+function lC(){try{var s=localStorage.getItem(CK);C=s?JSON.parse(s):CD.slice();}catch(e){C=CD.slice();}}
+function sC(){try{localStorage.setItem(CK,JSON.stringify(C));}catch(e){}}
+function lD(){try{var s=localStorage.getItem(DK);D=s?JSON.parse(s):DD.slice();}catch(e){D=DD.slice();}}
+function sD(){try{localStorage.setItem(DK,JSON.stringify(D));}catch(e){}}
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function fmt(v){return'R$ '+Math.round(v).toLocaleString('pt-BR')}
+
+
+function swpp(){
+  var v=document.getElementById('sv').textContent;
+  var p=document.getElementById('sp').textContent;
+  var par=document.getElementById('spar').textContent.replace(/[\/\s]+mês/,'').trim();
+  var eco=document.getElementById('seco').textContent;
+  var tp=tipo==='imovel'?'Imóvel':'Veículo';
+  var msg='Olá! Simulei no site da Conquest Consórcio:\n\n✅ Tipo: '+tp+'\n💰 Crédito: '+v+'\n📅 Prazo: '+p+'\n💳 Parcela est.: '+par+'/mês\n💚 Economia: '+eco+'\n\nQuero a proposta completa!';
+  window.open('https://wa.me/5554981279781?text='+encodeURIComponent(msg),'_blank');
+}
+function swpp2(){
+  var v=document.getElementById('sv2').textContent;
+  var p=document.getElementById('sp2').textContent;
+  var par=document.getElementById('spar2').textContent.replace(/[\/\s]+mês/,'').trim();
+  var eco=document.getElementById('seco2').textContent;
+  var tp=tipo==='imovel'?'Imóvel':'Veículo';
+  var msg='Olá! Simulei no site da Conquest Consórcio:\n\n✅ Tipo: '+tp+'\n💰 Crédito: '+v+'\n📅 Prazo: '+p+'\n💳 Parcela est.: '+par+'/mês\n💚 Economia: '+eco+'\n\nQuero a proposta completa!';
+  window.open('https://wa.me/5554981279781?text='+encodeURIComponent(msg),'_blank');
+}
+
+// CARTAS
+function bCartas(dados){
+  var tb=document.getElementById('ctbody'),cc=document.getElementById('ccount');
+  if(!tb)return;
+  if(!dados||!dados.length){tb.innerHTML='<tr><td colspan="8" style="text-align:center;padding:40px;color:#888">Nenhuma carta encontrada</td></tr>';if(cc)cc.textContent='0 cartas';return;}
+  if(cc)cc.textContent=dados.length+' carta'+(dados.length!==1?'s':'');
+  tb.innerHTML=dados.map(function(c){
+    var sc=c.status==='Disponível'?'sb-d':c.status==='Reservada'?'sb-r':'sb-v';
+    var cc2=c.cat==='Imóvel'?'bc-im':'bc-ve';
+    var dis=c.status!=='Disponível'?'disabled':'';
+    var lbl=c.status==='Disponível'?'Reservar':c.status;
+    return'<tr><td><span class="bc '+cc2+'">'+c.cat+'</span></td><td><strong>'+c.credito+'</strong></td><td>'+c.entrada+'</td><td>'+c.parcelas+'</td><td>'+c.taxa+'</td><td><span class="sb '+sc+'">'+c.status+'</span></td><td>'+c.admin+'</td><td><button class="res-btn" '+dis+' onclick="rCarta('+c.id+')">'+lbl+'</button></td></tr>';
+  }).join('');
+}
+function fCartas(t,btn){
+  document.querySelectorAll('.cfbtn').forEach(function(b){b.classList.remove('on');});
+  if(btn)btn.classList.add('on');
+  var r=t==='todos'?C.slice():t==='disp'?C.filter(function(c){return c.status==='Disponível';}):C.filter(function(c){return c.cat===t;});
+  bCartas(r);
+}
+function sCartas(){
+  var q=(document.getElementById('csearch')||{}).value||'';q=q.toLowerCase();
+  bCartas(C.filter(function(c){return c.credito.toLowerCase().indexOf(q)>=0||c.admin.toLowerCase().indexOf(q)>=0||c.parcelas.toLowerCase().indexOf(q)>=0;}));
+}
+function rCarta(id){
+  var carta=null;for(var i=0;i<C.length;i++)if(C[i].id===id){carta=C[i];break;}
+  if(!carta)return;
+  var msg='Olá! Interesse na carta contemplada:\n\n🏷️ '+carta.cat+'\n💰 '+carta.credito+'\n💵 Entrada: '+carta.entrada+'\n📅 '+carta.parcelas+'\n📋 Taxa: '+carta.taxa+'\n🏦 '+carta.admin+'\n\nPode me enviar mais informações?';
+  window.open('https://wa.me/5554981279781?text='+encodeURIComponent(msg),'_blank');
+}
+
+// DEPOIMENTOS
+function bDepos(filtro){
+  var grid=document.getElementById('depo-grid');if(!grid)return;
+  lD();
+  var dados=filtro==='todos'?D:D.filter(function(d){return d.tipo===filtro;});
+  grid.innerHTML=dados.map(function(d){
+    var s='';for(var i=0;i<d.stars;i++)s+='★';
+    return'<div class="depo-card rv"><div class="dc-head"><div class="dc-av">'+d.ini+'</div><div><div class="dc-name">'+d.nome+'</div><div class="dc-tipo">'+d.label+'</div></div><div class="dc-badge">Contemplado</div></div><div class="dc-stars">'+s+'</div><div class="dc-text">'+d.text+'</div><div class="dc-credit"><span class="dc-cl">Crédito utilizado</span><span class="dc-cv">'+d.credito+'</span></div></div>';
+  }).join('');
+  initRv();
+}
+function fContemp(t,btn){
+  document.querySelectorAll('.fpill').forEach(function(p){p.classList.remove('on');});
+  if(btn)btn.classList.add('on');
+  bDepos(t);
+}
+
+// ADMIN
+function aLogin(){
+  var p=(document.getElementById('adm-pass')||{}).value||'';
+  if(p==='conquest2025'){
+    var l=document.getElementById('adm-login'),pa=document.getElementById('adm-panel');
+    if(l)l.style.display='none';if(pa)pa.classList.add('show');
+    bAdmStats();bAdmC();bAdmD();lAdmCfg();
+  }else{var e=document.getElementById('adm-err');if(e)e.style.display='block';}
+}
+function aLogout(){
+  var l=document.getElementById('adm-login'),pa=document.getElementById('adm-panel');
+  if(l)l.style.display='flex';if(pa)pa.classList.remove('show');
+  var p=document.getElementById('adm-pass');if(p)p.value='';
+}
+function aTab(n,btn){
+  document.querySelectorAll('.adm-tab').forEach(function(t){t.classList.remove('on');});
+  document.querySelectorAll('.adm-sec').forEach(function(s){s.classList.remove('on');});
+  if(btn)btn.classList.add('on');
+  var s=document.getElementById('adm-'+n);if(s)s.classList.add('on');
+}
+function bAdmStats(){
+  var el=document.getElementById('adm-stats');if(!el)return;
+  var t=C.length,d=C.filter(function(c){return c.status==='Disponível';}).length;
+  var r=C.filter(function(c){return c.status==='Reservada';}).length;
+  var im=C.filter(function(c){return c.cat==='Imóvel';}).length;
+  var ve=C.filter(function(c){return c.cat==='Veículo';}).length;
+  el.innerHTML=[{n:t,l:'Total'},{n:d,l:'Disponíveis'},{n:r,l:'Reservadas'},{n:im,l:'Imóveis'},{n:ve,l:'Veículos'}].map(function(s){return'<div class="as"><div class="as-n">'+s.n+'</div><div class="as-l">'+s.l+'</div></div>';}).join('');
+}
+function bAdmC(){
+  var tb=document.getElementById('adm-ctbody');if(!tb)return;
+  tb.innerHTML=C.map(function(c){
+    return'<tr><td><select data-id="'+c.id+'" data-f="cat"><option'+(c.cat==='Imóvel'?' selected':'')+'>Imóvel</option><option'+(c.cat==='Veículo'?' selected':'')+'>Veículo</option></select></td>'
+    +'<td><input value="'+esc(c.credito)+'" data-id="'+c.id+'" data-f="credito"/></td>'
+    +'<td><input value="'+esc(c.entrada)+'" data-id="'+c.id+'" data-f="entrada"/></td>'
+    +'<td><input value="'+esc(c.parcelas)+'" data-id="'+c.id+'" data-f="parcelas"/></td>'
+    +'<td><input value="'+esc(c.taxa)+'" data-id="'+c.id+'" data-f="taxa"/></td>'
+    +'<td><select data-id="'+c.id+'" data-f="status"><option'+(c.status==='Disponível'?' selected':'')+'>Disponível</option><option'+(c.status==='Reservada'?' selected':'')+'>Reservada</option><option'+(c.status==='Vendida'?' selected':'')+'>Vendida</option></select></td>'
+    +'<td><input value="'+esc(c.admin)+'" data-id="'+c.id+'" data-f="admin"/></td>'
+    +'<td><button class="adm-del" onclick="aDelC('+c.id+')">✕</button></td></tr>';
+  }).join('');
+}
+function aAddCarta(){C.unshift({id:Date.now(),cat:'Imóvel',credito:'',entrada:'',parcelas:'',taxa:'',admin:'HS Consórcios',status:'Disponível'});bAdmC();}
+function aDelC(id){if(!confirm('Excluir?'))return;C=C.filter(function(c){return c.id!==id;});sC();bAdmC();bAdmStats();bCartas(C);}
+function aSalvarC(){
+  document.querySelectorAll('#adm-ctbody [data-id]').forEach(function(el){
+    var id=parseInt(el.dataset.id),f=el.dataset.f;
+    for(var j=0;j<C.length;j++){if(C[j].id===id){C[j][f]=el.value;break;}}
+  });
+  sC();bAdmStats();bCartas(C);alert('✅ Cartas salvas!');
+}
+function bAdmD(){
+  lD();var tb=document.getElementById('adm-dtbody');if(!tb)return;
+  tb.innerHTML=D.map(function(d,i){
+    return'<tr><td><input value="'+esc(d.nome)+'" data-i="'+i+'" data-f="nome"/></td>'
+    +'<td><select data-i="'+i+'" data-f="tipo"><option'+(d.tipo==='imovel'?' selected':'')+' value="imovel">Imóvel</option><option'+(d.tipo==='veiculo'?' selected':'')+' value="veiculo">Veículo</option><option'+(d.tipo==='empresa'?' selected':'')+' value="empresa">Empresarial</option></select></td>'
+    +'<td><input value="'+esc(d.credito)+'" data-i="'+i+'" data-f="credito" style="width:110px"/></td>'
+    +'<td><input value="'+esc(d.ini)+'" data-i="'+i+'" data-f="ini" style="width:48px"/></td>'
+    +'<td><input value="'+esc(d.text)+'" data-i="'+i+'" data-f="text" style="width:250px"/></td>'
+    +'<td><button class="adm-del" onclick="aDelD('+i+')">✕</button></td></tr>';
+  }).join('');
+}
+function aAddDepo(){lD();D.push({ini:'??',nome:'Novo Cliente',tipo:'imovel',label:'Imóvel',credito:'R$ 0',stars:5,text:'"Depoimento aqui."'});bAdmD();}
+function aDelD(i){if(!confirm('Excluir?'))return;lD();D.splice(i,1);sD();bAdmD();}
+function aSalvarD(){
+  lD();
+  document.querySelectorAll('#adm-dtbody [data-i]').forEach(function(el){
+    var i=parseInt(el.dataset.i),f=el.dataset.f;
+    if(D[i]){D[i][f]=el.value;if(f==='tipo'){D[i].label=el.value==='imovel'?'Imóvel':el.value==='veiculo'?'Veículo':'Empresarial';}}
+  });
+  sD();alert('✅ Depoimentos salvos!');
+}
+function lAdmCfg(){
+  try{var s=localStorage.getItem('cq_cfg');var cf=s?JSON.parse(s):{};
+  var w=document.getElementById('cfg-wpp'),e=document.getElementById('cfg-email');
+  if(w)w.value=cf.wpp||'5554981279781';if(e)e.value=cf.email||'';}catch(e){}
+}
+function aSalvarCfg(){
+  var w=(document.getElementById('cfg-wpp')||{}).value||'';
+  var e=(document.getElementById('cfg-email')||{}).value||'';
+  var s1=(document.getElementById('cfg-s1')||{}).value||'';
+  var s2=(document.getElementById('cfg-s2')||{}).value||'';
+  if(s1&&s1!==s2){alert('As senhas não coincidem.');return;}
+  try{localStorage.setItem('cq_cfg',JSON.stringify({wpp:w,email:e}));}catch(e){}
+  alert('✅ Configurações salvas!');
+}
+
+// NAV & PAGES
+function goPage(name,btn){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.nav-link').forEach(function(l){l.classList.remove('active');});
+  var pg=document.getElementById('page-'+name);if(pg)pg.classList.add('active');
+  if(btn)btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='depoimentos'){bDepos('todos');document.querySelectorAll('.fpill').forEach(function(p,i){p.classList.toggle('on',i===0);});}
+  if(name==='cartas')bCartas(C);
+  setTimeout(initRv,120);
+}
+function toggleMob(){document.getElementById('mob').classList.toggle('open');}
+function closeMob(){document.getElementById('mob').classList.remove('open');}
+
+// SCROLL REVEAL
+function initRv(){
+  var els=document.querySelectorAll('.rv,.rl,.rr');
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target);}});
+  },{threshold:0.1});
+  els.forEach(function(el){if(!el.classList.contains('on'))obs.observe(el);});
+}
+
+// NAV SCROLL
+window.addEventListener('scroll',function(){
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);
+});
+
+// INIT
+lC();lD();upd();upd2();
+hsGo(0);
+document.querySelectorAll('.sc-dot').forEach(function(d,i){d.onclick=function(){hsGo(i);};});
+setTimeout(initRv,200);
+</script>
+</body>
+</html>
